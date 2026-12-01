@@ -1,0 +1,754 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tienda de Videojuegos</title>
+    <!-- BOOTSTRAP -->
+    <link rel="stylesheet" href="bootstrap-5.3.8-dist/css/bootstrap.min.css">
+    <!-- BOOTSTRAP ICONS -->
+    <link rel="stylesheet" href="bootstrap-icons-1.13.1/bootstrap-icons.min.css">
+    <style>
+        body {
+            background: #021f35;
+            font-family: Arial, sans-serif;
+        }
+        /* BARRA PRINCIPAL */
+        .navbar {
+            background: #171a21;
+        }
+        .navbar-brand {
+            color: white;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+        .navbar-brand:hover {
+            color: #66c0f4;
+        }
+        .nav-link {
+            color: #ddd !important;
+        }
+        .nav-link:hover {
+            color: #66c0f4 !important;
+        }
+        /* SEGUNDA BARRA */
+        .segunda-barra {
+            background: #2a475e;
+            padding: 12px 0;
+        }
+        .segunda-barra a {
+            color: white;
+            text-decoration: none;
+            margin-right: 20px;
+        }
+        .segunda-barra a:hover {
+            color: #66c0f4;
+        }
+        /* BUSCADOR */
+        .buscador {
+            background: #546a79;
+            color: white;
+            border: none;
+        }
+        .buscador::placeholder {
+            color: #ddd;
+        }
+        /* TITULOS */
+        .titulo {
+            text-align: center;
+            margin: 35px 0;
+            font-weight: bold;
+        }
+        /* CATEGORIAS */
+        .categorias {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .categorias button {
+            margin: 5px;
+        }
+        /* TARJETAS */
+        .card {
+            border: none;
+            border-radius: 12px;
+            overflow: hidden;
+            background: #546A79;
+            color: rgb(216, 216, 216);
+            transition: 0.3s;
+            cursor: pointer;
+            height: 100%;    
+        }
+        .card:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px rgba(255, 254, 254, 0.18);
+        }
+        .card-img-top {
+            width: 100%;
+            height: 280px;
+            object-fit: contain;
+            background: #171a21;
+            padding: 8px;
+        }
+        .card-body {
+            padding: 18px;
+        }
+        .precio {
+            color: #39b63f;
+            font-size: 20px;
+            font-weight: bold;
+        }
+        .calificacion {
+            color: #e5a900;
+        }
+        /* DETALLES */
+        .detalle {
+            display: none;
+            background: #171a21;
+            color: white;
+            min-height: 80vh;
+            padding: 40px 0;
+        }
+        .imagen-detalle {
+            width: 100%;
+            height: 480px;
+            object-fit: contain;
+            background: #10141b;
+            border-radius: 12px;
+            padding: 10px;
+        }
+        .detalle h1 {
+            font-size: 38px;
+            font-weight: bold;
+        }
+        .descripcion {
+            color: #c7d5e0;
+            line-height: 1.8;
+            font-size: 17px;
+        }
+        /* BOTONES */
+        .btn-comprar {
+            background: #75b900;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+        .btn-comprar:hover {
+            background: #5d9400;
+            color: white;
+        }
+        .btn-volver {
+            background: #2a475e;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+        }
+        .btn-volver:hover {
+            background: #3b6687;
+            color: white;
+        }
+        /* PIE DE PAGINA */
+        footer {
+            background: #171a21;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+        }
+        /* MENSAJE SIN RESULTADOS */
+        #sinResultados {
+            display: none;
+            text-align: center;
+            padding: 40px;
+            font-size: 20px;
+        }
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .card-img-top {
+                height: 230px;
+            }
+            .imagen-detalle {
+                height: 350px;
+                margin-bottom: 25px;
+            }
+            .detalle h1 {
+                font-size: 30px;
+            }
+            .segunda-barra form {
+                width: 100%;
+            }
+            .segunda-barra input {
+                width: 100% !important;
+            }
+        }
+    </style>
+</head>
+<header class="sticky-top shadow">
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container">
+            <!-- LOGO -->
+            <a class="navbar-brand" href="#inicio">
+                <img src="imagenes/Steam logo.png.jpeg" alt="Steam"
+                     style="height: 40px; width: auto;">
+            </a>
+            <!-- BOTON RESPONSIVE -->
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <!-- MENU -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+            <a class="nav-link active" href="#inicio">
+                TIENDA
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="#peliculas">
+                CATEGORÍAS
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="#estrenos">
+                ESTRENOS
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="#destacadas">
+                DESTACADAS
+            </a>
+        </li>
+        <li class="nav-item">
+            <a class="nav-link" href="#ofertas">
+                PROMOCIONES
+            </a>
+        </li>
+    </ul>
+                <!-- IDIOMA -->
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#"
+                           data-bs-toggle="dropdown">
+                            <i class="bi bi-globe"></i> Idioma
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end">
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    Español
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="#">
+                                    English
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                </ul>
+
+                <!-- INICIAR SESION -->
+                <ul class="navbar-nav ms-lg-3">
+                    <li class="nav-item">
+                        <a class="nav-link" href="imagenes/scrpss/formscript/form.html">
+                            <i class="bi bi-person-circle"></i>
+                            Iniciar sesión
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- ================================= -->
+    <!-- SEGUNDA BARRA -->
+    <!-- ================================= -->
+
+    <div class="segunda-barra">
+
+        <div class="container">
+
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-3">
+
+                <!-- OPCIONES -->
+
+                <div class="d-flex flex-wrap gap-3">
+                    <!-- INICIO -->
+    <div class="d-flex flex-wrap gap-3">
+
+    <!-- INICIO -->
+    <div class="dropdown">
+        <a href="#" class="text-white text-decoration-none dropdown-toggle"
+            data-bs-toggle="dropdown">
+            Inicio
+        </a>
+        <ul class="dropdown-menu" style="background-color: #2A475E;">
+            <li><a class="dropdown-item text-white" href="#inicio">Página principal</a></li>
+        </ul>
+    </div>
+
+    <!-- CATÁLOGO -->
+    <div class="dropdown">
+        <a href="#" class="text-white text-decoration-none dropdown-toggle"
+            data-bs-toggle="dropdown">
+            Catálogo
+        </a>
+        <ul class="dropdown-menu" style="background-color: #2A475E;">
+            <li><a class="dropdown-item text-white" href="#juegos">Todos los juegos</a></li>
+            <li><a class="dropdown-item text-white" href="#">Acción</a></li>
+            <li><a class="dropdown-item text-white" href="#">Aventura</a></li>
+            <li><a class="dropdown-item text-white" href="#">Deportes</a></li>
+            <li><a class="dropdown-item text-white" href="#">Estrategia</a></li>
+        </ul>
+    </div>
+
+    <!-- NOVEDADES -->
+    <div class="dropdown">
+        <a href="#" class="text-white text-decoration-none dropdown-toggle"
+            data-bs-toggle="dropdown">
+            Novedades
+        </a>
+        <ul class="dropdown-menu" style="background-color: #2A475E;">
+            <li><a class="dropdown-item text-white" href="#novedades">Últimos lanzamientos</a></li>
+            <li><a class="dropdown-item text-white" href="#">Próximamente</a></li>
+            <li><a class="dropdown-item text-white" href="#">Actualizaciones</a></li>
+        </ul>
+    </div>
+
+    <!-- POPULARES -->
+    <div class="dropdown">
+        <a href="#" class="text-white text-decoration-none dropdown-toggle"
+            data-bs-toggle="dropdown">
+            Populares
+        </a>
+        <ul class="dropdown-menu" style="background-color: #2A475E;">
+            <li><a class="dropdown-item text-white" href="#populares">Más vendidos</a></li>
+            <li><a class="dropdown-item text-white" href="#">Más jugados</a></li>
+            <li><a class="dropdown-item text-white" href="#">Mejor valorados</a></li>
+        </ul>
+    </div>
+</div>
+                <!-- BUSCADOR -->
+                <form class="d-flex" role="search" action="#" method="get">
+                <input class="form-control form-control-sm"
+                    type="search"
+                    placeholder="Buscar en la tienda"
+                    aria-label="Buscar juegos"
+                    name="buscar"
+                    style="background-color: #546a79; color: white; border: none; width: 10cm;">
+                <button class="btn btn-sm ms-1"
+                    type="submit"
+                    style="background-color: #66C0F4; color: #171A21;">
+                    <i class="bi bi-search"></i>
+                </button>
+            </form>
+            </div>
+        </div>
+    </div>
+</header>
+<body>
+<main id="paginaInicio" class="container">
+    <h1 class="titulo" id="inicio"></h1>
+    <!-- TARJETAS -->
+    <div class="row g-4 mb-5" id="juegos">
+        <!-- FNAF -->
+        <div class="col-12 col-sm-6 col-lg-4 juego"
+             data-nombre="five nights at freddys"
+             data-categoria="terror supervivencia">
+            <div class="card" onclick="mostrarJuego('fnaf1')">
+                <img src="imagenes/fnaf1.jpg"
+                     class="card-img-top"
+                     alt="Five Nights at Freddy's">
+
+                <div class="card-body">
+                    <h5>Five Nights at Freddy's</h5>
+                    <p>
+                        Sobrevive durante cinco noches en una terrorífica pizzería.
+                    </p>
+                    <div class="calificacion">★★★★★</div>
+                    <p class="precio">Bs. 50</p>
+                </div>
+            </div>
+        </div>
+        <!-- FORTNITE -->
+        <div class="col-12 col-sm-6 col-lg-4 juego"
+             data-nombre="fortnite"
+             data-categoria="accion">
+            <div class="card" onclick="mostrarJuego('fortnite')">
+                <img src="imagenes/fortnite.jpg"
+                     class="card-img-top"
+                     alt="Fortnite">
+                <div class="card-body">
+                    <h5>Fortnite</h5>
+                    <p>
+                        Enfréntate a otros jugadores y sé el último en sobrevivir.
+                    </p>
+                    <div class="calificacion">★★★★★</div>
+                    <p class="precio">Gratis</p>
+                </div>
+            </div>
+        </div>
+        <!-- GTA 6 -->
+        <div class="col-12 col-sm-6 col-lg-4 juego"
+             data-nombre="grand theft auto vi gta 6"
+             data-categoria="accion aventura">
+            <div class="card" onclick="mostrarJuego('gta6')">
+                <img src="imagenes/gta6.jpg"
+                     class="card-img-top"
+                     alt="GTA VI">
+                <div class="card-body">
+                    <h5>Grand Theft Auto VI</h5>
+                    <p>
+                        Explora una enorme ciudad y vive una aventura criminal.
+                    </p>
+                    <div class="calificacion">★★★★★</div>
+                    <p class="precio">Bs. 500</p>
+                </div>
+            </div>
+        </div>
+        <!-- MINECRAFT -->
+        <div class="col-12 col-sm-6 col-lg-4 juego"
+             data-nombre="minecraft"
+             data-categoria="supervivencia aventura">
+            <div class="card" onclick="mostrarJuego('minecraft')">
+                <img src="imagenes/minecraft.jpg"
+                     class="card-img-top"
+                     alt="Minecraft">
+                <div class="card-body">
+                    <h5>Minecraft</h5>
+                    <p>
+                        Construye, explora y sobrevive en un mundo de bloques.
+                    </p>
+                    <div class="calificacion">★★★★★</div>
+                    <p class="precio">Bs. 180</p>
+                </div>
+            </div>
+        </div>
+        <!-- ROBLOX -->
+        <div class="col-12 col-sm-6 col-lg-4 juego"
+             data-nombre="roblox"
+             data-categoria="aventura">
+            <div class="card" onclick="mostrarJuego('roblox')">
+
+                <img src="imagenes/roblox.jpg"
+                     class="card-img-top"
+                     alt="Roblox">
+                <div class="card-body">
+                    <h5>Roblox</h5>
+                    <p>
+                        Disfruta de miles de experiencias y juegos creados por usuarios.
+                    </p>
+                    <div class="calificacion">★★★★☆</div>
+                    <p class="precio">Gratis</p>
+                </div>
+            </div>
+        </div>
+        <!-- CLASH ROYALE -->
+        <div class="col-12 col-sm-6 col-lg-4 juego"
+             data-nombre="clash royale"
+             data-categoria="estrategia">
+            <div class="card" onclick="mostrarJuego('clashroyale')">
+                <img src="imagenes/clashroyale.jpg"
+                     class="card-img-top"
+                     alt="Clash Royale">
+                <div class="card-body">
+                    <h5>Clash Royale</h5>
+                    <p>
+                        Combate en tiempo real utilizando cartas y tropas.
+                    </p>
+                    <div class="calificacion">★★★★☆</div>
+                    <p class="precio">Gratis</p>
+                </div>
+            </div>
+        </div>
+        <!-- VALORANT -->
+        <div class="col-12 col-sm-6 col-lg-4 juego"
+             data-nombre="valorant"
+             data-categoria="accion estrategia">
+            <div class="card" onclick="mostrarJuego('valorant')">
+                <img src="imagenes/valorant.jpg"
+                     class="card-img-top"
+                     alt="Valorant">
+                <div class="card-body">
+                    <h5>Valorant</h5>
+                    <p>
+                        Un shooter táctico donde la estrategia es fundamental.
+                    </p>
+                    <div class="calificacion">★★★★★</div>
+                    <p class="precio">Gratis</p>
+                </div>
+            </div>
+        </div>
+        <!-- SUBNAUTICA -->
+        <div class="col-12 col-sm-6 col-lg-4 juego"
+             data-nombre="subnautica"
+             data-categoria="supervivencia aventura">
+            <div class="card" onclick="mostrarJuego('subnautica')">
+                <img src="imagenes/subnautica.jpg"
+                     class="card-img-top"
+                     alt="Subnautica">
+                <div class="card-body">
+                    <h5>Subnautica</h5>
+                    <p>
+                        Explora las profundidades de un misterioso planeta oceánico.
+                    </p>
+                    <div class="calificacion">★★★★★</div>
+                    <p class="precio">Bs. 150</p>
+                </div>
+            </div>
+        </div>
+        <!-- THE FOREST -->
+        <div class="col-12 col-sm-6 col-lg-4 juego"
+             data-nombre="the forest"
+             data-categoria="terror supervivencia">
+            <div class="card" onclick="mostrarJuego('theforest')">
+                <img src="imagenes/theforest.jpg"
+                     class="card-img-top"
+                     alt="The Forest">
+                <div class="card-body">
+                    <h5>The Forest</h5>
+                    <p>
+                        Sobrevive en un bosque lleno de peligros y misterios.
+                    </p>
+                    <div class="calificacion">★★★★★</div>
+                    <p class="precio">Bs. 100</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- SIN RESULTADOS -->
+    <div id="sinResultados">
+        <i class="bi bi-search fs-1"></i>
+        <p>No se encontraron videojuegos.</p>
+    </div>
+</main>
+<!-- ================================= -->
+<!-- PAGINA DE DETALLES -->
+<!-- ================================= -->
+<main id="paginaDetalles" class="detalle">
+    <div class="container">
+        <button class="btn-volver mb-4" onclick="volverInicio()">
+            <i class="bi bi-arrow-left"></i>
+            Volver al catálogo
+        </button>
+        <div class="row align-items-center">
+            <div class="col-lg-6">
+                <img id="detalleImagen"
+                     class="imagen-detalle"
+                     src=""
+                     alt="Portada del videojuego">
+            </div>
+            <div class="col-lg-6">
+                <h1 id="detalleNombre"></h1>
+                <p class="calificacion fs-4" id="detalleEstrellas"></p>
+                <p class="descripcion" id="detalleDescripcion"></p>
+                <p>
+                    <strong>Categoría:</strong>
+                    <span id="detalleCategoria"></span>
+                </p>
+                <p>
+                    <strong>Año:</strong>
+                    <span id="detalleAnio"></span>
+                </p>
+                <h2 class="precio my-4" id="detallePrecio"></h2>
+                <button class="btn-comprar" onclick="comprarJuego()">
+                    <i class="bi bi-cart"></i>
+                    Comprar ahora
+                </button>
+            </div>
+        </div>
+    </div>
+</main>
+<!-- ================================= -->
+<!-- PIE DE PAGINA -->
+<!-- ================================= -->
+
+<footer>
+    <h4>TIENDA DE VIDEOJUEGOS</h4>
+    <p>Tu catálogo de videojuegos favorito.</p>
+    <p>La Paz - Bolivia</p>
+    <p class="mb-0">
+        © 2026 - Todos los derechos reservados.
+    </p>
+</footer>
+<!-- ================================= -->
+<!-- JAVASCRIPT -->
+<!-- ================================= -->
+<script>
+// =================================
+// INFORMACION DE LOS VIDEOJUEGOS
+// =================================
+
+const juegos = {
+    fnaf1: {
+        nombre: "Five Nights at Freddy's",
+        imagen: "imagenes/fnaf1.jpg",
+        categoria: "Terror / Supervivencia",
+        anio: "2014",
+        precio: "Bs. 50",
+        estrellas: "★★★★★",
+        descripcion: "Trabaja como guardia de seguridad nocturno en Freddy Fazbear's Pizza. Debes vigilar las cámaras y sobrevivir a los animatrónicos durante cinco noches."
+    },
+    fortnite: {
+        nombre: "Fortnite",
+        imagen: "imagenes/fortnite.jpg",
+        categoria: "Battle Royale / Acción",
+        anio: "2017",
+        precio: "Gratis",
+        estrellas: "★★★★★",
+        descripcion: "Participa en intensas batallas contra otros jugadores. Construye estructuras, consigue armas y lucha por ser el último superviviente."
+    },
+    gta6: {
+        nombre: "Grand Theft Auto VI",
+        imagen: "imagenes/gta6.jpg",
+        categoria: "Acción / Mundo abierto",
+        anio: "2026",
+        precio: "Bs. 500",
+        estrellas: "★★★★★",
+        descripcion: "Una aventura de mundo abierto ambientada en el estado ficticio de Leonida. Explora la ciudad, conoce a sus personajes y vive una historia criminal."
+    },
+    minecraft: {
+        nombre: "Minecraft",
+        imagen: "imagenes/minecraft.jpg",
+        categoria: "Supervivencia / Construcción",
+        anio: "2011",
+        precio: "Bs. 180",
+        estrellas: "★★★★★",
+        descripcion: "Explora un mundo generado por bloques. Recolecta recursos, construye edificios, fabrica herramientas y sobrevive a diferentes criaturas."
+    },
+    roblox: {
+        nombre: "Roblox",
+        imagen: "imagenes/roblox.jpg",
+        categoria: "Plataforma / Multijugador",
+        anio: "2006",
+        precio: "Gratis",
+        estrellas: "★★★★☆",
+        descripcion: "Una plataforma donde puedes descubrir miles de experiencias, jugar con amigos y explorar mundos creados por la comunidad."
+    },
+    clashroyale: {
+        nombre: "Clash Royale",
+        imagen: "imagenes/clashroyale.jpg",
+        categoria: "Estrategia / Cartas",
+        anio: "2016",
+        precio: "Gratis",
+        estrellas: "★★★★☆",
+        descripcion: "Utiliza cartas de tropas, hechizos y defensas para derrotar a tus oponentes en emocionantes combates estratégicos."
+    },
+    valorant: {
+        nombre: "Valorant",
+        imagen: "imagenes/valorant.jpg",
+        categoria: "Shooter / Táctico",
+        anio: "2020",
+        precio: "Gratis",
+        estrellas: "★★★★★",
+        descripcion: "Un juego de disparos táctico por equipos. Elige agentes con habilidades especiales y demuestra tu precisión y estrategia."
+    },
+    subnautica: {
+        nombre: "Subnautica",
+        imagen: "imagenes/subnautica.jpg",
+        categoria: "Supervivencia / Aventura",
+        anio: "2018",
+        precio: "Bs. 150",
+        estrellas: "★★★★★",
+        descripcion: "Explora un planeta alienígena cubierto de océanos. Recolecta recursos, construye equipos y descubre los secretos de las profundidades."
+    },
+    theforest: {
+        nombre: "The Forest",
+        imagen: "imagenes/theforest.jpg",
+        categoria: "Terror / Supervivencia",
+        anio: "2018",
+        precio: "Bs. 100",
+        estrellas: "★★★★★",
+        descripcion: "Después de sobrevivir a un accidente aéreo, debes encontrar a tu hijo y sobrevivir en un bosque habitado por criaturas peligrosas."
+    }
+};
+// =================================
+// MOSTRAR DETALLES DEL VIDEOJUEGO
+// =================================
+function mostrarJuego(id) {
+    const juego = juegos[id];
+    if (!juego) return;
+    document.getElementById("paginaInicio").style.display = "none";
+    document.getElementById("paginaDetalles").style.display = "block";
+    document.getElementById("detalleImagen").src = juego.imagen;
+    document.getElementById("detalleNombre").textContent = juego.nombre;
+    document.getElementById("detalleEstrellas").textContent = juego.estrellas;
+    document.getElementById("detalleDescripcion").textContent = juego.descripcion;
+    document.getElementById("detalleCategoria").textContent = juego.categoria;
+    document.getElementById("detalleAnio").textContent = juego.anio;
+    document.getElementById("detallePrecio").textContent = juego.precio;
+    window.scrollTo(0, 0);
+}
+// =================================
+// VOLVER AL CATALOGO
+// =================================
+function volverInicio() {
+    document.getElementById("paginaDetalles").style.display = "none";
+    document.getElementById("paginaInicio").style.display = "block";
+    window.scrollTo(0, 0);
+}
+// =================================
+// COMPRAR VIDEOJUEGO
+// =================================
+function comprarJuego() {
+    const nombre = document.getElementById("detalleNombre").textContent;
+
+    alert("¡Has seleccionado comprar " + nombre + "!");
+}
+
+// =================================
+// BUSCADOR DE VIDEOJUEGOS
+// =================================
+const buscador = document.getElementById("buscar");
+const tarjetas = document.querySelectorAll(".juego");
+function buscarJuego() {
+    const texto = buscador.value.toLowerCase().trim();
+    let encontrados = 0;
+    tarjetas.forEach(function(tarjeta) {
+        const nombre = tarjeta.dataset.nombre;
+        const visible = nombre.includes(texto);
+        tarjeta.style.display = visible ? "" : "none";
+        if (visible) {
+            encontrados++;
+        }
+    });
+    document.getElementById("sinResultados").style.display =
+        encontrados === 0 ? "block" : "none";
+}
+// EJECUTAR BUSQUEDA AL ESCRIBIR
+buscador.addEventListener("input", buscarJuego);
+// EVITAR RECARGAR LA PAGINA AL BUSCAR
+document.getElementById("formBuscar").addEventListener("submit", function(event) {
+    event.preventDefault();
+    buscarJuego();
+    document.getElementById("juegos").scrollIntoView({
+        behavior: "smooth"
+    });
+});
+// =================================
+// FILTRAR POR CATEGORIAS
+// =================================
+function filtrarCategoria(categoria) {
+    buscador.value = "";
+    let encontrados = 0;
+    tarjetas.forEach(function(tarjeta) {
+        const categorias = tarjeta.dataset.categoria;
+        const visible =
+            categoria === "todos" ||
+            categorias.includes(categoria);
+        tarjeta.style.display = visible ? "" : "none";
+        if (visible) {
+            encontrados++;
+        }
+    });
+    document.getElementById("sinResultados").style.display =
+        encontrados === 0 ? "block" : "none";
+}
+</script>
+<!-- BOOTSTRAP JAVASCRIPT -->
+<script src="bootstrap-5.3.8-dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
